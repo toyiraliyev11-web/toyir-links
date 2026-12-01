@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050A">
+<title>Toyir Aliyev — asoschi</title>
+<meta name="description" content="Toyir Aliyev, asoschi: WABSA, OSTIC, JMAR, GIFTS House, Domfix. Telegram, Instagram va aloqa.">
+<meta property="og:title" content="Toyir Aliyev — asoschi">
+<meta property="og:description" content="WABSA · OSTIC · JMAR · GIFTS House · Domfix">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://toyir.uz/">
+<meta property="og:image" content="https://toyir.uz/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+  :root { --bg: #04050A; --card: rgba(18, 20, 28, .72); --card2: rgba(26, 29, 40, .74); --line: rgba(255, 255, 255, .08); --text: #F3F4F6; --muted: #9AA3B2;
+    --orange: #F7700A; --blue: #1A6FD6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg);
+    min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  .wrap { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); }
+
+  /* Fon: yulduzli tungi osmon (canvas) + tumanlik va Somon yo'li */
+  .sky { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% -10%, #0B1430 0%, #060918 45%, #04050A 75%); }
+  .bgfx i { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; }
+  .bgfx i:nth-child(1) { width: 420px; height: 320px; left: -140px; top: -60px; background: rgba(86, 64, 210, .26); animation: d1 26s ease-in-out infinite alternate; }
+  .bgfx i:nth-child(2) { width: 360px; height: 300px; right: -150px; top: 30%; background: rgba(26, 111, 214, .22); animation: d2 30s ease-in-out infinite alternate; }
+  .bgfx i:nth-child(3) { width: 340px; height: 260px; left: 10%; bottom: -120px; background: rgba(247, 112, 10, .12); animation: d1 34s ease-in-out -10s infinite alternate; }
+  .bgfx b { position: absolute; left: -30%; top: -10%; width: 160%; height: 70%; transform: rotate(-24deg); filter: blur(28px); opacity: .55;
+    background: radial-gradient(ellipse 50% 22% at 50% 50%, rgba(190, 200, 255, .14), rgba(150, 120, 255, .06) 45%, transparent 70%);
+    animation: milky 40s ease-in-out infinite alternate; }
+  @keyframes d1 { to { transform: translate(90px, 70px) scale(1.15); } }
+  @keyframes d2 { to { transform: translate(-80px, -60px) scale(.9); } }
+  @keyframes milky { to { transform: rotate(-20deg) translateY(30px); opacity: .75; } }
+
+  .lang { position: absolute; z-index: 3; top: 14px; right: 16px; display: flex; padding: 3px; border-radius: 999px;
+    background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); }
+  .lang button { position: relative; z-index: 1; border: 0; background: none; height: 30px; width: 44px; border-radius: 999px; cursor: pointer;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); transition: color .3s; }
+  .lang button[aria-pressed="true"] { color: #0A0A0C; }
+  .lang::before { content: ""; position: absolute; top: 3px; left: 3px; width: 44px; height: 30px; border-radius: 999px; background: #fff;
+    transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+  .lang.ru::before { transform: translateX(44px); }
+
+  /* Tepa: monogramma, ism, lavozim */
+  .hero { text-align: center; padding: 64px 0 6px; }
+  .av { position: relative; width: 112px; height: 112px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 30% 25%, #26282E, #0E0F12 70%); }
+  .av::before { content: ""; position: absolute; inset: -3px; border-radius: 50%;
+    background: conic-gradient(from var(--a, 0deg), var(--orange), rgba(247, 112, 10, 0) 35%, var(--blue) 60%, rgba(26, 111, 214, 0) 85%, var(--orange));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); animation: spin 6s linear infinite; }
+  .av span { font-family: "Instrument Serif", Georgia, serif; font-size: 48px; letter-spacing: .02em; line-height: 1; transform: translateY(2px); }
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --a: 360deg; } }
+  h1 { margin-top: 18px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -.01em; }
+  .role { margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; color: var(--orange); font-size: 12.5px; font-weight: 800;
+    letter-spacing: .32em; text-transform: uppercase; }
+  .role::before, .role::after { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
+  .brands { margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+
+  /* Tezkor aloqa */
+  .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+  .q { position: relative; overflow: hidden; display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 18px;
+    background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s, background .2s; }
+  .q .qi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; }
+  .q .qi svg { width: 21px; height: 21px; }
+  .q b { display: block; font-size: 14.5px; font-weight: 800; }
+  .q small { display: block; margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+  .q div { min-width: 0; }
+  .qtg .qi { background: #2AABEE; }
+  .qig .qi { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+  h2 { margin: 34px 2px 12px; color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); flex: none; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2 em { font-style: normal; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+
+  /* Loyihalar */
+  .pjs { display: grid; gap: 10px; }
+  .pj { display: flex; gap: 13px; padding: 14px; border-radius: 20px; background: linear-gradient(180deg, var(--card2), var(--card));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px var(--line); transition: transform .25s, box-shadow .25s; }
+  .pt { width: 52px; height: 52px; border-radius: 14px; flex: none; overflow: hidden; display: grid; place-items: center;
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .8); }
+  .pt img { width: 52px; height: 52px; display: block; object-fit: cover; }
+  .pt svg { width: 26px; height: 26px; }
+  .pj-ostic .pt img { width: 40px; height: 40px; object-fit: contain; }
+  .pb { min-width: 0; flex: 1; }
+  .pb b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
+  .pb small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+  .pls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pl { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; white-space: nowrap; }
+  .pl svg { width: 13px; height: 13px; color: var(--orange); transition: transform .2s; }
+  .pls .pl:first-child { background: var(--orange); color: #fff; box-shadow: none; }
+  .pls .pl:first-child svg { color: #fff; }
+
+  /* Telefonlar */
+  .card { border-radius: 20px; background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line); padding: 6px 14px; }
+  .tel { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .tel + .tel { border-top: 1px solid var(--line); }
+  .ti { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff;
+    background: linear-gradient(135deg, #FF9440, var(--orange)); }
+  .ti svg { width: 19px; height: 19px; }
+  .tel b { flex: 1; font-size: 16.5px; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tel small { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+  .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ghost { height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); font-size: 14.5px; font-weight: 700; white-space: nowrap;
+    transition: background .2s, transform .12s; }
+  .ghost svg { width: 19px; height: 19px; }
+  .ghost:active, .q:active, .pl:active { transform: scale(.97); }
+
+  footer { margin-top: 34px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+
+  .deskqr { display: none; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10, 10, 12, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--line);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; transform: translateY(110%); transition: transform .25s; }
+  .bar.on { transform: none; }
+  .bar a { height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .bar svg { width: 19px; height: 19px; }
+  .bar .c { background: var(--orange); color: #fff; }
+  .bar .t { background: #2AABEE; color: #fff; }
+  @media (min-width: 480px) { .bar { left: 50%; right: auto; width: 480px; transform: translate(-50%, 110%); border-radius: 18px 18px 0 0; } .bar.on { transform: translate(-50%, 0); } }
+  @media (max-width: 350px) { h1 { font-size: 40px; } .tel b { font-size: 15px; } .q { padding: 11px; gap: 9px; } .q .qi { width: 36px; height: 36px; } }
+  @media (min-width: 980px) {
+    .deskqr { display: block; position: fixed; z-index: 5; right: 32px; bottom: 32px; width: 184px; padding: 14px; border-radius: 22px; background: #fff; text-align: center; color: #0A0A0C; }
+    .deskqr img { width: 100%; height: auto; display: block; }
+    .deskqr span { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 800; }
+    .bar { display: none; }
+  }
+
+  /* Animatsiyalar */
+  .av { animation: pop .9s cubic-bezier(.2, .8, .25, 1.2) backwards; }
+  h1 { animation: rise .9s .15s cubic-bezier(.2, .75, .25, 1) backwards; }
+  .role { animation: rise .9s .3s cubic-bezier(.2, .75, .25, 1) backwards; }
+  .brands { animation: rise .9s .42s cubic-bezier(.2, .75, .25, 1) backwards; }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  html.js .rv:not(.in) { opacity: 0; }
+  .rv.in { animation: rise .7s cubic-bezier(.2, .75, .25, 1) var(--d, 0s) backwards; }
+  .q::after, .pj::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .08), rgba(255, 255, 255, 0)); transform: skewX(-18deg);
+    animation: shine 7s ease-in-out 2s infinite; }
+  .pj { position: relative; overflow: hidden; }
+  .pj:nth-child(2n)::after { animation-delay: 3.2s; }
+  @keyframes shine { 0% { left: -60%; } 25%, 100% { left: 130%; } }
+  .bar .c { animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(247, 112, 10, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(247, 112, 10, 0); } }
+  /* Monogramma halqasida aylanuvchi nuqta */
+  .orb { position: absolute; inset: -3px; border-radius: 50%; animation: orbit 6s linear infinite; }
+  .orb::before { content: ""; position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+    background: #FFD2A8; box-shadow: 0 0 10px 3px rgba(247, 112, 10, .85); }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  .av { box-shadow: 0 0 60px -10px rgba(120, 140, 255, .35); }
+  /* Ism harfma-harf paydo bo'ladi */
+  h1 .ch { display: inline-block; animation: chIn .9s cubic-bezier(.2, .75, .25, 1) calc(.2s + var(--i) * 45ms) backwards; }
+  h1.split { animation: none; }
+  @keyframes chIn { from { opacity: 0; transform: translateY(22px) rotate(6deg); filter: blur(6px); } }
+  h1 { text-shadow: 0 0 28px rgba(160, 180, 255, .25); }
+  /* Loyiha logotiplari sekin suzadi */
+  .pt { animation: tfloat 5.5s ease-in-out infinite alternate; }
+  .pj:nth-child(2n) .pt { animation-delay: -2.7s; }
+  .pj:nth-child(3n) .pt { animation-delay: -1.3s; }
+  @keyframes tfloat { from { transform: translateY(-2px) rotate(-1.5deg); } to { transform: translateY(2px) rotate(1.5deg); } }
+  /* Sichqoncha ostidagi yorug' dog' */
+  .pj::before, .q::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 190, 255, .12), transparent 60%); }
+  .pj:hover::before, .q:hover::before { opacity: 1; }
+  .rv.in { animation-name: riseb; }
+  @keyframes riseb { from { opacity: 0; transform: translateY(22px) scale(.98); filter: blur(4px); } }
+  /* Bosilganda to'lqin */
+  .q, .pl, .tel, .ghost, .bar a { position: relative; overflow: hidden; }
+  .rip { position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0); opacity: .3; background: #fff; animation: rip .6s ease-out forwards; }
+  @keyframes rip { to { transform: scale(1); opacity: 0; } }
+  h2::after { transform-origin: left center; }
+  html.js h2:not(.in)::after { transform: scaleX(0); }
+  h2.in::after { animation: grow 1.1s calc(var(--d, 0s) + .2s) cubic-bezier(.2, .75, .25, 1) backwards; }
+  @keyframes grow { from { transform: scaleX(0); } }
+
+  @media (hover: hover) {
+    .q:hover, .pj:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 34px -20px rgba(0, 0, 0, .9); }
+    .pl:hover { background: rgba(255, 255, 255, .12); }
+    .pls .pl:first-child:hover { background: #FF8124; }
+    .pl:hover svg { transform: translate(2px, -2px); }
+    .ghost:hover { background: rgba(255, 255, 255, .1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js .rv:not(.in) { opacity: 1; }
+    .bgfx i, .orb, .rip { display: none; }
+    html.js h2:not(.in)::after { transform: none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<canvas class="sky" aria-hidden="true"></canvas>
+<main class="wrap">
+  <div class="lang" role="group" aria-label="Til / Язык">
+    <button type="button" data-l="uz" aria-pressed="true">UZ</button>
+    <button type="button" data-l="ru" aria-pressed="false">RU</button>
+  </div>
+
+  <header class="hero">
+    <div class="av" aria-hidden="true"><i class="orb"></i><span>TA</span></div>
+    <h1>Toyir Aliyev</h1>
+    <div class="role" data-ru="Основатель">Asoschi</div>
+    <p class="brands">WABSA · OSTIC · JMAR · GIFTS House · Domfix</p>
+  </header>
+
+  <nav class="quick" aria-label="Ijtimoiy tarmoqlar">
+    <a class="q qtg" href="https://t.me/wabsaa" target="_blank" rel="noopener">
+      <span class="qi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3.1c.9-.3 1.6.2 1.3 1.5Z"/></svg></span>
+      <div><b>Telegram</b><small>@wabsaa</small></div>
+    </a>
+    <a class="q qig" href="https://www.instagram.com/wabsa/" target="_blank" rel="noopener">
+      <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <div><b>Instagram</b><small>@wabsa</small></div>
+    </a>
+  </nav>
+
+  <h2><span data-ru="Проекты">Loyihalar</span> <em>6</em></h2>
+  <section class="pjs">
+    <article class="pj pj-wabsa"><div class="pt" style="background:#FFFFFF"><img src="assets/logos/wabsa.png" alt="" width="52" height="52"></div><div class="pb"><b>WABSA</b><small data-ru="Платформа аналитики торговли и склада">Savdo va ombor tahlili platformasi</small><div class="pls"><a class="pl" href="https://wabsa.uz/" target="_blank" rel="noopener"><span data-ru="wabsa.uz">wabsa.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://links.wabsa.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-uzum"><div class="pt" style="background:#7000FF"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></div><div class="pb"><b>WABSA · Uzum Market</b><small data-ru="Магазин на Uzum Market">Uzum Market&#x27;dagi do&#x27;kon</small><div class="pls"><a class="pl" href="https://uzum.uz/uz/shop/wabsa" target="_blank" rel="noopener"><span data-ru="Открыть магазин">Do‘konni ochish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-ostic"><div class="pt" style="background:#0B1B3F"><img src="assets/logos/ostic.png" alt="" width="52" height="52"></div><div class="pb"><b>OSTIC</b><small data-ru="Инженерные решения: климат, свет, электрика, контроль доступа">Muhandislik yechimlari: iqlim, yoritish, elektrotexnika, kirish nazorati</small><div class="pls"><a class="pl" href="https://ostic.uz/" target="_blank" rel="noopener"><span data-ru="ostic.uz">ostic.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://osticlinks.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://cloud.osticlinks.uz/" target="_blank" rel="noopener"><span data-ru="Платформа управления">Boshqaruv platformasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-jmar"><div class="pt" style="background:#0E2A30"><img src="assets/logos/jmar.png" alt="" width="52" height="52"></div><div class="pb"><b>JMAR</b><small data-ru="Great Partners">Great Partners</small><div class="pls"><a class="pl" href="https://jmar.uz/" target="_blank" rel="noopener"><span data-ru="jmar.uz">jmar.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://links.jmar.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-gifts"><div class="pt" style="background:#69859D"><img src="assets/logos/gifts.png" alt="" width="52" height="52"></div><div class="pb"><b>GIFTS House</b><small data-ru="Магазин подарков">Sovg‘alar do‘koni</small><div class="pls"><a class="pl" href="https://giftshouse.uz/" target="_blank" rel="noopener"><span data-ru="giftshouse.uz">giftshouse.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-domfix"><div class="pt" style="background:#1E2A3A"><img src="assets/logos/domfix.png" alt="" width="52" height="52"></div><div class="pb"><b>Domfix</b><small data-ru="Магазин стройматериалов, Ташкент">Qurilish material do‘koni, Toshkent</small><div class="pls"><a class="pl" href="https://toyiraliyev11-web.github.io/domfix-links/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+  </section>
+
+  <h2 data-ru="Связаться">Bog‘lanish</h2>
+  <section class="card">
+      <a class="tel" href="tel:+998998732376"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></span><b>+998 99 873 23 76</b><small data-ru="Позвонить">Qo‘ng‘iroq</small></a>
+      <a class="tel" href="tel:+998900069676"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></span><b>+998 90 006 96 76</b><small data-ru="Позвонить">Qo‘ng‘iroq</small></a>
+  </section>
+  <div class="row2">
+    <a class="ghost" href="assets/toyir-aliyev.vcf" download="Toyir-Aliyev.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-ru="Сохранить контакт">Kontaktni saqlash</span></a>
+    <button class="ghost" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span id="shareTx" data-ru="Поделиться">Ulashish</span></button>
+  </div>
+
+  <footer>© 2026 Toyir Aliyev · toyir.uz</footer>
+</main>
+
+<aside class="deskqr" aria-hidden="true"><img src="assets/qr.png" width="290" height="290" alt=""><span data-ru="Откройте на телефоне">Telefonda oching</span></aside>
+
+<nav class="bar" id="bar" aria-label="Tezkor aloqa">
+  <a class="c" href="tel:+998998732376"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg><span data-ru="Позвонить">Qo‘ng‘iroq</span></a>
+  <a class="t" href="https://t.me/wabsaa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3.1c.9-.3 1.6.2 1.3 1.5Z"/></svg><span data-ru="Написать">Yozish</span></a>
+</nav>
+
+<script>
+  // Til: UZ / RU
+  (function () {
+    var els = document.querySelectorAll("[data-ru]"), btns = document.querySelectorAll(".lang button");
+    for (var i = 0; i < els.length; i++) els[i].setAttribute("data-uz", els[i].textContent);
+    var meta = { uz: "Toyir Aliyev — asoschi", ru: "Тоир Алиев — основатель" };
+    window.setLang = function (l) {
+      for (var i = 0; i < els.length; i++) els[i].textContent = els[i].getAttribute("data-" + l);
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-l") === l ? "true" : "false");
+      document.documentElement.lang = l; document.title = meta[l]; window.lang = l;
+      document.querySelector(".lang").classList.toggle("ru", l === "ru");
+      try { localStorage.setItem("toyir-lang", l); } catch (e) {}
+    };
+    for (var k = 0; k < btns.length; k++) btns[k].addEventListener("click", function () { setLang(this.getAttribute("data-l")); });
+    var saved = null; try { saved = localStorage.getItem("toyir-lang"); } catch (e) {}
+    var q = /[?&]lang=(uz|ru)/.exec(location.search);
+    setLang(q ? q[1] : (saved === "ru" ? "ru" : "uz"));
+  })();
+  // Pastki panel: tepa qism ko'rinmay qolganda chiqadi
+  (function () {
+    var bar = document.getElementById("bar"), hero = document.querySelector(".hero");
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { bar.classList.toggle("on", !e[0].isIntersecting); }).observe(hero);
+    else bar.classList.add("on");
+  })();
+  // Bloklar ekranga kirganda birin-ketin ko'tariladi
+  (function () {
+    var els = document.querySelectorAll(".q, h2, .pj, .card, .row2 > *, footer"), first = true;
+    for (var j = 0; j < els.length; j++) els[j].classList.add("rv");
+    if (!("IntersectionObserver" in window)) { for (var n = 0; n < els.length; n++) els[n].classList.add("in"); return; }
+    var io = new IntersectionObserver(function (es) {
+      var k = 0, base = first ? 500 : 0; first = false;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty("--d", (base + k++ * 80) + "ms"); e.target.classList.add("in"); io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    for (var m = 0; m < els.length; m++) io.observe(els[m]);
+  })();
+  // Yulduzli osmon: miltillovchi yulduzlar (3 qatlam, aylantirganda parallaks) va uchar yulduzlar
+  (function () {
+    var c = document.querySelector(".sky"), x = c.getContext("2d"), S = [], W = 0, H = 0, d = 1, shoot = null, nextShoot = 0;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cols = ["255,255,255", "255,255,255", "205,220,255", "255,226,196"];
+    function size() {
+      d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+      c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(W * H / 1700); S = [];
+      for (var i = 0; i < n; i++) {
+        var l = Math.random() < .6 ? 0 : (Math.random() < .7 ? 1 : 2);
+        S.push({ x: Math.random() * W, y: Math.random() * H, r: [.45, .8, 1.25][l] * (.7 + Math.random() * .6), l: l,
+          a: .45 + Math.random() * .55, t: .6 + Math.random() * 2.2, p: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)] });
+      }
+      if (still) draw(0);
+    }
+    function draw(t) {
+      x.clearRect(0, 0, W, H);
+      var sy = window.scrollY || 0;
+      for (var i = 0; i < S.length; i++) {
+        var s = S[i], k = [.03, .08, .15][s.l];
+        var y = ((s.y - sy * k) % H + H) % H;
+        var tw = still ? 1 : .55 + .45 * Math.sin(t / 1000 * s.t + s.p);
+        x.globalAlpha = s.a * tw; x.fillStyle = "rgb(" + s.c + ")";
+        x.beginPath(); x.arc(s.x, y, s.r, 0, 6.283); x.fill();
+        if (s.l === 2) {                                   // katta yulduzlar: yumshoq nur
+          var gr = x.createRadialGradient(s.x, y, 0, s.x, y, s.r * 5);
+          gr.addColorStop(0, "rgba(" + s.c + "," + (.35 * tw) + ")"); gr.addColorStop(1, "rgba(" + s.c + ",0)");
+          x.globalAlpha = 1; x.fillStyle = gr; x.beginPath(); x.arc(s.x, y, s.r * 5, 0, 6.283); x.fill();
+        }
+      }
+      if (shoot) {
+        var q = (t - shoot.t0) / shoot.dur;
+        if (q >= 1) shoot = null;
+        else {
+          var hx = shoot.x + shoot.dx * q, hy = shoot.y + shoot.dy * q, len = 130;
+          var tx = hx - shoot.dx / Math.hypot(shoot.dx, shoot.dy) * len, ty = hy - shoot.dy / Math.hypot(shoot.dx, shoot.dy) * len;
+          var g = x.createLinearGradient(hx, hy, tx, ty);
+          var al = Math.sin(q * Math.PI);
+          g.addColorStop(0, "rgba(255,255,255," + al + ")"); g.addColorStop(1, "rgba(255,255,255,0)");
+          x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 1.6; x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx, ty); x.stroke();
+        }
+      }
+    }
+    size(); window.addEventListener("resize", size);
+    if (still) { window.addEventListener("scroll", function () { draw(0); }, { passive: true }); return; }
+    (function f(t) {
+      if (!document.hidden) {
+        if (!shoot && t > nextShoot) {
+          shoot = { x: W * (.3 + Math.random() * .7), y: H * Math.random() * .4, dx: -(260 + Math.random() * 220), dy: 160 + Math.random() * 120,
+            t0: t, dur: 900 + Math.random() * 500 };
+          nextShoot = t + 3500 + Math.random() * 5000;
+        }
+        draw(t);
+      }
+      requestAnimationFrame(f);
+    })(0);
+  })();
+  // Ism harfma-harf, kartalarda yorug' dog' va 3D, bosilganda to'lqin, raqamlar "yuguradi"
+  (function () {
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var h = document.querySelector("h1"), txt = h.textContent;
+    if (!still) {
+      h.setAttribute("aria-label", txt); h.classList.add("split"); h.textContent = "";
+      for (var i = 0; i < txt.length; i++) {
+        var sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden", "true");
+        sp.style.setProperty("--i", i); sp.textContent = txt[i] === " " ? "\u00a0" : txt[i]; h.appendChild(sp);
+      }
+    }
+    var cards = document.querySelectorAll(".pj, .q");
+    cards.forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+        c.style.setProperty("--mx", mx + "px"); c.style.setProperty("--my", my + "px");
+        if (!still && matchMedia("(hover: hover)").matches)
+          c.style.transform = "perspective(800px) rotateX(" + ((.5 - my / r.height) * 5).toFixed(2) + "deg) rotateY(" + ((mx / r.width - .5) * 7).toFixed(2) + "deg) translateY(-3px)";
+      });
+      c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+    });
+    if (still) return;
+    document.addEventListener("pointerdown", function (e) {
+      var t = e.target.closest && e.target.closest(".q, .pl, .tel, .ghost, .bar a");
+      if (!t) return;
+      var r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, d = document.createElement("span");
+      d.className = "rip"; d.style.width = d.style.height = s + "px";
+      d.style.left = (e.clientX - r.left - s / 2) + "px"; d.style.top = (e.clientY - r.top - s / 2) + "px";
+      t.appendChild(d); setTimeout(function () { d.remove(); }, 650);
+    });
+    if ("IntersectionObserver" in window) {
+      var no = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; no.unobserve(e.target);
+          var el = e.target, fin = el.textContent, t0 = performance.now() + 250, dur = 900;
+          (function tick(now) {
+            var p = Math.max(0, Math.min(1, (now - t0) / dur)), keep = Math.floor(p * fin.length), s = "";
+            for (var i = 0; i < fin.length; i++) { var ch = fin[i]; s += (i < keep || !/\d/.test(ch) || i < 4) ? ch : Math.floor(Math.random() * 10); }
+            el.textContent = s; if (p < 1) requestAnimationFrame(tick); else el.textContent = fin;
+          })(performance.now());
+        });
+      }, { threshold: .6 });
+      document.querySelectorAll(".tel b").forEach(function (b) { no.observe(b); });
+    }
+  })();
+  // Ulashish
+  document.getElementById("share").addEventListener("click", function () {
+    var url = "https://toyir.uz/", label = document.getElementById("shareTx");
+    if (navigator.share) { navigator.share({ title: "Toyir Aliyev", text: window.lang === "ru" ? "Тоир Алиев — основатель" : "Toyir Aliyev — asoschi", url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+      label.textContent = window.lang === "ru" ? "Скопировано" : "Nusxalandi";
+      setTimeout(function () { label.textContent = label.getAttribute("data-" + window.lang); }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
