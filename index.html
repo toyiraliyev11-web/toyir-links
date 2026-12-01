@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04050A">
 <title>Toyir Aliyev — asoschi</title>
-<meta name="description" content="Toyir Aliyev, asoschi: WABSA, OSTIC, JMAR, GIFTS House, Domfix. Telegram, Instagram va aloqa.">
+<meta name="description" content="Toyir Aliyev — g‘oyani ishlaydigan biznesga aylantiradigan tadbirkor, WABSA va OSTIC asoschisi. JMAR, GIFTS House va Domfix uchun loyihalar muallifi.">
 <meta property="og:title" content="Toyir Aliyev — asoschi">
-<meta property="og:description" content="WABSA · OSTIC · JMAR · GIFTS House · Domfix">
+<meta property="og:description" content="WABSA va OSTIC asoschisi · mijozlar uchun loyihalar">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://toyir.uz/">
 <meta property="og:image" content="https://toyir.uz/assets/og.jpg">
@@ -76,6 +76,39 @@
   .role::before, .role::after { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
   .brands { margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 
+  .tagline { margin: 14px auto 0; max-width: 330px; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.3;
+    color: #E6E8F0; animation: rise .9s .38s cubic-bezier(.2, .75, .25, 1) backwards; }
+  .brands { animation-delay: .5s; }
+
+  /* Men haqimda */
+  .about { border-radius: 22px; padding: 18px 16px 16px; background: linear-gradient(180deg, var(--card2), var(--card));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line); position: relative; overflow: hidden; }
+  .about::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--orange), var(--blue)); }
+  .about p { color: #C9CEDA; font-size: 14.5px; line-height: 1.6; font-weight: 500; }
+  .about p + p { margin-top: 10px; }
+  .about .lead { color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .st { text-align: center; padding: 12px 6px; border-radius: 16px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); }
+  .st b { display: block; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1;
+    background: linear-gradient(135deg, #FFB070, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .st span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .areas { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .areas li { height: 30px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700;
+    color: #DCE0EA; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); }
+  .traits { display: grid; gap: 8px; margin-top: 14px; }
+  .tr { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .035); }
+  .tr i { font-style: normal; flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    color: var(--orange); background: rgba(247, 112, 10, .12); box-shadow: inset 0 0 0 1px rgba(247, 112, 10, .3); }
+  .tr b { display: block; font-size: 14.5px; font-weight: 800; }
+  .tr small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+  .areas li { animation: chipIn .6s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  .about.in .areas li:nth-child(1) { animation-delay: .5s; } .about.in .areas li:nth-child(2) { animation-delay: .58s; }
+  .about.in .areas li:nth-child(3) { animation-delay: .66s; } .about.in .areas li:nth-child(4) { animation-delay: .74s; }
+  .about.in .areas li:nth-child(5) { animation-delay: .82s; }
+  html.js .about:not(.in) .areas li { opacity: 0; }
+  @keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.8); } }
+
   /* Tezkor aloqa */
   .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
   .q { position: relative; overflow: hidden; display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 18px;
@@ -108,6 +141,9 @@
   .pb b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
   .pb small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
   .pls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .done { display: block; margin-top: 8px; font-size: 12px; font-weight: 700; line-height: 1.45; color: #DCE0EA; }
+  .done i { font-style: normal; color: var(--orange); }
+  .works .pj { background: linear-gradient(180deg, rgba(26, 29, 40, .6), rgba(18, 20, 28, .6)); }
   .pl { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
     background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; white-space: nowrap; }
   .pl svg { width: 13px; height: 13px; color: var(--orange); transition: transform .2s; }
@@ -143,7 +179,7 @@
   .bar .c { background: var(--orange); color: #fff; }
   .bar .t { background: #2AABEE; color: #fff; }
   @media (min-width: 480px) { .bar { left: 50%; right: auto; width: 480px; transform: translate(-50%, 110%); border-radius: 18px 18px 0 0; } .bar.on { transform: translate(-50%, 0); } }
-  @media (max-width: 350px) { h1 { font-size: 40px; } .tel b { font-size: 15px; } .q { padding: 11px; gap: 9px; } .q .qi { width: 36px; height: 36px; } }
+  @media (max-width: 350px) { h1 { font-size: 40px; } .st b { font-size: 32px; } .tagline { font-size: 19px; } .tel b { font-size: 15px; } .q { padding: 11px; gap: 9px; } .q .qi { width: 36px; height: 36px; } }
   @media (min-width: 980px) {
     .deskqr { display: block; position: fixed; z-index: 5; right: 32px; bottom: 32px; width: 184px; padding: 14px; border-radius: 22px; background: #fff; text-align: center; color: #0A0A0C; }
     .deskqr img { width: 100%; height: auto; display: block; }
@@ -168,6 +204,36 @@
   @keyframes shine { 0% { left: -60%; } 25%, 100% { left: 130%; } }
   .bar .c { animation: pulse 2.6s ease-out infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(247, 112, 10, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(247, 112, 10, 0); } }
+  /* Sayyora ufqi: tepa qism ostidan ko'tarilgan, cheti nurli, pastga qarab osmonga singib ketadi */
+  .planet { position: absolute; z-index: 0; left: 50%; top: 560px; width: 1500px; height: 1500px; margin-left: -750px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 50% 0%, #121B3F 0%, #080B1C 22%, #05060D 45%);
+    box-shadow: 0 -1px 0 rgba(170, 190, 255, .55), 0 -18px 60px -8px rgba(90, 120, 255, .55), 0 -6px 30px -4px rgba(247, 112, 10, .35);
+    -webkit-mask: linear-gradient(#000 0, #000 12%, transparent 34%); mask: linear-gradient(#000 0, #000 12%, transparent 34%);
+    animation: planet 9s ease-in-out infinite alternate; }
+  @keyframes planet { from { box-shadow: 0 -1px 0 rgba(170, 190, 255, .45), 0 -16px 50px -8px rgba(90, 120, 255, .45), 0 -6px 26px -4px rgba(247, 112, 10, .28); }
+    to { box-shadow: 0 -1px 0 rgba(200, 215, 255, .7), 0 -24px 80px -8px rgba(110, 140, 255, .65), 0 -8px 40px -4px rgba(247, 112, 10, .45); } }
+  @media (min-width: 700px) { .planet { top: 600px; width: 2400px; height: 2400px; margin-left: -1200px; } }
+  /* Aylantirish chizig'i */
+  .prog { position: fixed; z-index: 20; left: 0; top: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, var(--blue), var(--orange)); box-shadow: 0 0 10px rgba(247, 112, 10, .6); }
+  /* "Men haqimda" chegarasi bo'ylab aylanuvchi nur */
+  @property --b { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .about::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+    background: conic-gradient(from var(--b), transparent 0 68%, rgba(247, 112, 10, .9) 80%, rgba(90, 140, 255, .9) 90%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: beam 6s linear infinite; }
+  @keyframes beam { to { --b: 360deg; } }
+  /* Monogramma "nafas oladi" */
+  .av { animation: pop .9s cubic-bezier(.2, .8, .25, 1.2) backwards, breathe 5s ease-in-out 1s infinite; }
+  @keyframes breathe { 0%, 100% { box-shadow: 0 0 50px -12px rgba(120, 140, 255, .35); } 50% { box-shadow: 0 0 80px -6px rgba(140, 160, 255, .55), 0 0 30px -10px rgba(247, 112, 10, .5); } }
+  /* Logotiplar sakrab chiqadi, keyin suzadi */
+  .pj.in .pt { animation: tpop .7s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d, 0s) + .15s) backwards, tfloat 5.5s ease-in-out .9s infinite alternate; }
+  @keyframes tpop { from { opacity: 0; transform: scale(.4) rotate(-14deg); } }
+  /* Osmonga bosilganda uchqunlar */
+  .spk { position: fixed; z-index: 30; left: 0; top: 0; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; pointer-events: none;
+    background: #fff; box-shadow: 0 0 8px 2px rgba(255, 210, 160, .9); animation: spk .9s cubic-bezier(.15, .7, .3, 1) forwards; }
+  @keyframes spk { from { transform: translate(var(--x0), var(--y0)) scale(1); opacity: 1; } to { transform: translate(var(--x1), var(--y1)) scale(.2); opacity: 0; } }
+
   /* Monogramma halqasida aylanuvchi nuqta */
   .orb { position: absolute; inset: -3px; border-radius: 50%; animation: orbit 6s linear infinite; }
   .orb::before { content: ""; position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
@@ -209,7 +275,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .rv:not(.in) { opacity: 1; }
-    .bgfx i, .orb, .rip { display: none; }
+    .bgfx i, .orb, .rip, .spk, .prog { display: none; }
     html.js h2:not(.in)::after { transform: none; }
   }
 </style>
@@ -218,6 +284,8 @@
 <body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <canvas class="sky" aria-hidden="true"></canvas>
+<div class="planet" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
 <main class="wrap">
   <div class="lang" role="group" aria-label="Til / Язык">
     <button type="button" data-l="uz" aria-pressed="true">UZ</button>
@@ -228,7 +296,8 @@
     <div class="av" aria-hidden="true"><i class="orb"></i><span>TA</span></div>
     <h1>Toyir Aliyev</h1>
     <div class="role" data-ru="Основатель">Asoschi</div>
-    <p class="brands">WABSA · OSTIC · JMAR · GIFTS House · Domfix</p>
+    <p class="tagline" data-ru="Предприниматель, который превращает идеи в работающий бизнес">G‘oyani ishlaydigan biznesga aylantiradigan tadbirkor</p>
+    <p class="brands" data-ru="Основатель WABSA и OSTIC">WABSA va OSTIC asoschisi</p>
   </header>
 
   <nav class="quick" aria-label="Ijtimoiy tarmoqlar">
@@ -242,14 +311,39 @@
     </a>
   </nav>
 
-  <h2><span data-ru="Проекты">Loyihalar</span> <em>6</em></h2>
+  <h2 data-ru="Обо мне">Men haqimda</h2>
+  <section class="about">
+    <p class="lead" data-ru="Тоир Алиев — основатель, строящий бизнес сразу в нескольких сферах: от цифровой платформы до инженерных решений и розничных магазинов.">Toyir Aliyev — bir vaqtning o‘zida bir nechta sohada biznes qurayotgan asoschi: raqamli platformadan tortib muhandislik yechimlari va do‘konlargacha.</p>
+    <p data-ru="Он создал WABSA — платформу аналитики торговли и склада, магазин которой работает и на Uzum Market, и основал OSTIC — инженерную компанию с собственной платформой управления.">U savdo va ombor tahlili uchun WABSA platformasini yaratdi — uning do‘koni Uzum Market’da ham ishlaydi — va o‘z boshqaruv platformasiga ega OSTIC muhandislik kompaniyasiga asos soldi.</p>
+    <p data-ru="Для других бизнесов он делает цифровые проекты под ключ: для JMAR, GIFTS House и Domfix созданы страницы ссылок, сайт, QR-коды, каталоги, буклеты, стикеры и визитки.">Boshqa bizneslar uchun ham raqamli loyihalarni boshidan oxirigacha qiladi: JMAR, GIFTS House va Domfix uchun havola sahifalari, sayt, QR kodlar, kataloglar, buklet, stikerlar va vizitkalar yaratilgan.</p>
+    <div class="stats">
+      <div class="st"><b data-n="2">2</b><span data-ru="компании">kompaniya</span></div>
+      <div class="st"><b data-n="2">2</b><span data-ru="платформы">platforma</span></div>
+      <div class="st"><b data-n="3">3</b><span data-ru="проекта клиентам">mijoz loyihasi</span></div>
+    </div>
+    <ul class="areas">
+      <li data-ru="IT-платформы">IT platformalar</li><li data-ru="Инженерия">Muhandislik</li><li data-ru="Онлайн-торговля">Onlayn savdo</li>
+      <li data-ru="Сайты и страницы">Sayt va sahifalar</li><li data-ru="Брендинг и печать">Brending va bosma</li>
+    </ul>
+    <div class="traits">
+      <div class="tr"><i>01</i><div><b data-ru="Системный подход">Tizimli yondashuv</b><small data-ru="Каждый проект строится на понятных процессах и цифрах">Har bir loyiha aniq jarayon va raqamlarga tayanadi</small></div></div>
+      <div class="tr"><i>02</i><div><b data-ru="Цифровые решения">Raqamli yechimlar</b><small data-ru="Собственные платформы: WABSA и платформа управления OSTIC">O‘z platformalari: WABSA va OSTIC boshqaruv platformasi</small></div></div>
+      <div class="tr"><i>03</i><div><b data-ru="Проекты под ключ">Boshidan oxirigacha</b><small data-ru="Для клиентов: от страницы ссылок и QR до каталога и визитки">Mijozlar uchun: havola sahifasi va QR’dan katalog va vizitkagacha</small></div></div>
+    </div>
+  </section>
+
+  <h2 data-ru="Мои компании">Mening kompaniyalarim</h2>
   <section class="pjs">
     <article class="pj pj-wabsa"><div class="pt" style="background:#FFFFFF"><img src="assets/logos/wabsa.png" alt="" width="52" height="52"></div><div class="pb"><b>WABSA</b><small data-ru="Платформа аналитики торговли и склада">Savdo va ombor tahlili platformasi</small><div class="pls"><a class="pl" href="https://wabsa.uz/" target="_blank" rel="noopener"><span data-ru="wabsa.uz">wabsa.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://links.wabsa.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
-    <article class="pj pj-uzum"><div class="pt" style="background:#7000FF"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></div><div class="pb"><b>WABSA · Uzum Market</b><small data-ru="Магазин на Uzum Market">Uzum Market&#x27;dagi do&#x27;kon</small><div class="pls"><a class="pl" href="https://uzum.uz/uz/shop/wabsa" target="_blank" rel="noopener"><span data-ru="Открыть магазин">Do‘konni ochish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-uzum"><div class="pt" style="background:#7000FF"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></div><div class="pb"><b>WABSA · Uzum Market</b><small data-ru="Магазин на Uzum Market">Uzum Market&#x27;dagi do‘kon</small><div class="pls"><a class="pl" href="https://uzum.uz/uz/shop/wabsa" target="_blank" rel="noopener"><span data-ru="Открыть магазин">Do‘konni ochish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
     <article class="pj pj-ostic"><div class="pt" style="background:#0B1B3F"><img src="assets/logos/ostic.png" alt="" width="52" height="52"></div><div class="pb"><b>OSTIC</b><small data-ru="Инженерные решения: климат, свет, электрика, контроль доступа">Muhandislik yechimlari: iqlim, yoritish, elektrotexnika, kirish nazorati</small><div class="pls"><a class="pl" href="https://ostic.uz/" target="_blank" rel="noopener"><span data-ru="ostic.uz">ostic.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://osticlinks.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://cloud.osticlinks.uz/" target="_blank" rel="noopener"><span data-ru="Платформа управления">Boshqaruv platformasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
-    <article class="pj pj-jmar"><div class="pt" style="background:#0E2A30"><img src="assets/logos/jmar.png" alt="" width="52" height="52"></div><div class="pb"><b>JMAR</b><small data-ru="Great Partners">Great Partners</small><div class="pls"><a class="pl" href="https://jmar.uz/" target="_blank" rel="noopener"><span data-ru="jmar.uz">jmar.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://links.jmar.uz/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
-    <article class="pj pj-gifts"><div class="pt" style="background:#69859D"><img src="assets/logos/gifts.png" alt="" width="52" height="52"></div><div class="pb"><b>GIFTS House</b><small data-ru="Магазин подарков">Sovg‘alar do‘koni</small><div class="pls"><a class="pl" href="https://giftshouse.uz/" target="_blank" rel="noopener"><span data-ru="giftshouse.uz">giftshouse.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
-    <article class="pj pj-domfix"><div class="pt" style="background:#1E2A3A"><img src="assets/logos/domfix.png" alt="" width="52" height="52"></div><div class="pb"><b>Domfix</b><small data-ru="Магазин стройматериалов, Ташкент">Qurilish material do‘koni, Toshkent</small><div class="pls"><a class="pl" href="https://toyiraliyev11-web.github.io/domfix-links/" target="_blank" rel="noopener"><span data-ru="Ссылки">Havolalar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+  </section>
+
+  <h2><span data-ru="Проекты для клиентов">Men qilgan loyihalar</span> <em>3</em></h2>
+  <section class="pjs works">
+    <article class="pj pj-jmar"><div class="pt" style="background:#0E2A30"><img src="assets/logos/jmar.png" alt="" width="52" height="52"></div><div class="pb"><b>JMAR</b><small data-ru="Great Partners">Great Partners</small><span class="done"><i data-ru="Сделано:">Qilingan ish:</i> <span data-ru="Страница ссылок · каталог · буклет · стикеры · визитка">Havola sahifasi · katalog · buklet · stikerlar · vizitka</span></span><div class="pls"><a class="pl" href="https://links.jmar.uz/" target="_blank" rel="noopener"><span data-ru="Смотреть">Natijani ko‘rish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="pl" href="https://jmar.uz/" target="_blank" rel="noopener"><span data-ru="jmar.uz">jmar.uz</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-gifts"><div class="pt" style="background:#69859D"><img src="assets/logos/gifts.png" alt="" width="52" height="52"></div><div class="pb"><b>GIFTS House</b><small data-ru="Магазин подарков">Sovg‘alar do‘koni</small><span class="done"><i data-ru="Сделано:">Qilingan ish:</i> <span data-ru="Сайт · QR · визитка">Sayt · QR · vizitka</span></span><div class="pls"><a class="pl" href="https://giftshouse.uz/" target="_blank" rel="noopener"><span data-ru="Смотреть">Natijani ko‘rish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
+    <article class="pj pj-domfix"><div class="pt" style="background:#1E2A3A"><img src="assets/logos/domfix.png" alt="" width="52" height="52"></div><div class="pb"><b>Domfix</b><small data-ru="Магазин стройматериалов, Ташкент">Qurilish material do‘koni, Toshkent</small><span class="done"><i data-ru="Сделано:">Qilingan ish:</i> <span data-ru="Страница ссылок · QR · каталог · SMM-стратегия">Havola sahifasi · QR · katalog · SMM strategiya</span></span><div class="pls"><a class="pl" href="https://toyiraliyev11-web.github.io/domfix-links/" target="_blank" rel="noopener"><span data-ru="Смотреть">Natijani ko‘rish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></article>
   </section>
 
   <h2 data-ru="Связаться">Bog‘lanish</h2>
@@ -298,7 +392,7 @@
   })();
   // Bloklar ekranga kirganda birin-ketin ko'tariladi
   (function () {
-    var els = document.querySelectorAll(".q, h2, .pj, .card, .row2 > *, footer"), first = true;
+    var els = document.querySelectorAll(".q, h2, .about, .tr, .pj, .card, .row2 > *, footer"), first = true;
     for (var j = 0; j < els.length; j++) els[j].classList.add("rv");
     if (!("IntersectionObserver" in window)) { for (var n = 0; n < els.length; n++) els[n].classList.add("in"); return; }
     var io = new IntersectionObserver(function (es) {
@@ -313,6 +407,9 @@
   // Yulduzli osmon: miltillovchi yulduzlar (3 qatlam, aylantirganda parallaks) va uchar yulduzlar
   (function () {
     var c = document.querySelector(".sky"), x = c.getContext("2d"), S = [], W = 0, H = 0, d = 1, shoot = null, nextShoot = 0;
+    var tx = 0, ty = 0, ox = 0, oy = 0, px = -1e4, py = -1e4, fine = window.matchMedia && matchMedia("(pointer: fine)").matches;
+    window.addEventListener("pointermove", function (e) { tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2; px = e.clientX; py = e.clientY; }, { passive: true });
+    window.addEventListener("deviceorientation", function (e) { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 40) / 30)); }, { passive: true });
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var cols = ["255,255,255", "255,255,255", "205,220,255", "255,226,196"];
     function size() {
@@ -328,17 +425,30 @@
     }
     function draw(t) {
       x.clearRect(0, 0, W, H);
-      var sy = window.scrollY || 0;
+      var sy = window.scrollY || 0, near = [];
+      ox += (tx - ox) * .05; oy += (ty - oy) * .05;
       for (var i = 0; i < S.length; i++) {
         var s = S[i], k = [.03, .08, .15][s.l];
-        var y = ((s.y - sy * k) % H + H) % H;
+        var y = ((s.y - sy * k - oy * k * 120) % H + H) % H, sx = s.x - ox * k * 120;
+        if (fine && s.l > 0 && Math.abs(sx - px) < 150 && Math.abs(y - py) < 150) near.push([sx, y]);
         var tw = still ? 1 : .55 + .45 * Math.sin(t / 1000 * s.t + s.p);
         x.globalAlpha = s.a * tw; x.fillStyle = "rgb(" + s.c + ")";
-        x.beginPath(); x.arc(s.x, y, s.r, 0, 6.283); x.fill();
+        x.beginPath(); x.arc(sx, y, s.r, 0, 6.283); x.fill();
         if (s.l === 2) {                                   // katta yulduzlar: yumshoq nur
-          var gr = x.createRadialGradient(s.x, y, 0, s.x, y, s.r * 5);
+          var gr = x.createRadialGradient(sx, y, 0, sx, y, s.r * 5);
           gr.addColorStop(0, "rgba(" + s.c + "," + (.35 * tw) + ")"); gr.addColorStop(1, "rgba(" + s.c + ",0)");
-          x.globalAlpha = 1; x.fillStyle = gr; x.beginPath(); x.arc(s.x, y, s.r * 5, 0, 6.283); x.fill();
+          x.globalAlpha = 1; x.fillStyle = gr; x.beginPath(); x.arc(sx, y, s.r * 5, 0, 6.283); x.fill();
+        }
+      }
+      if (near.length > 1) {                               // sichqoncha yaqinidagi yulduzlar turkumga bog'lanadi
+        x.lineWidth = .7;
+        for (var a = 0; a < near.length; a++) for (var b2 = a + 1; b2 < near.length; b2++) {
+          var dx = near[a][0] - near[b2][0], dy = near[a][1] - near[b2][1], dd = Math.sqrt(dx * dx + dy * dy);
+          if (dd < 95) {
+            var fade = 1 - Math.hypot(near[a][0] - px, near[a][1] - py) / 160;
+            x.globalAlpha = Math.max(0, (1 - dd / 95) * fade * .55); x.strokeStyle = "#BFD2FF";
+            x.beginPath(); x.moveTo(near[a][0], near[a][1]); x.lineTo(near[b2][0], near[b2][1]); x.stroke();
+          }
         }
       }
       if (shoot) {
@@ -346,11 +456,11 @@
         if (q >= 1) shoot = null;
         else {
           var hx = shoot.x + shoot.dx * q, hy = shoot.y + shoot.dy * q, len = 130;
-          var tx = hx - shoot.dx / Math.hypot(shoot.dx, shoot.dy) * len, ty = hy - shoot.dy / Math.hypot(shoot.dx, shoot.dy) * len;
-          var g = x.createLinearGradient(hx, hy, tx, ty);
+          var ex = hx - shoot.dx / Math.hypot(shoot.dx, shoot.dy) * len, ey = hy - shoot.dy / Math.hypot(shoot.dx, shoot.dy) * len;
+          var g = x.createLinearGradient(hx, hy, ex, ey);
           var al = Math.sin(q * Math.PI);
           g.addColorStop(0, "rgba(255,255,255," + al + ")"); g.addColorStop(1, "rgba(255,255,255,0)");
-          x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 1.6; x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx, ty); x.stroke();
+          x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 1.6; x.beginPath(); x.moveTo(hx, hy); x.lineTo(ex, ey); x.stroke();
         }
       }
     }
@@ -411,7 +521,40 @@
         });
       }, { threshold: .6 });
       document.querySelectorAll(".tel b").forEach(function (b) { no.observe(b); });
+      // "Men haqimda" raqamlari 0 dan sanab chiqadi
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; so.unobserve(e.target);
+          var el = e.target, n = +el.getAttribute("data-n"), t0 = performance.now() + 300, dur = 1100;
+          (function tick(now) {
+            var p = Math.max(0, Math.min(1, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          })(performance.now());
+        });
+      }, { threshold: .6 });
+      document.querySelectorAll(".st b").forEach(function (b) { so.observe(b); });
     }
+  })();
+  // Aylantirish chizig'i va osmonga bosilganda uchqunlar
+  (function () {
+    // Sayyora ufqi tezkor tugmalar va "Men haqimda" orasiga joylashadi
+    var pl = document.querySelector(".planet"), q = document.querySelector(".quick");
+    function place() { var r = q.getBoundingClientRect(); pl.style.top = (r.bottom + scrollY + 22) + "px"; }
+    place(); window.addEventListener("resize", place); window.addEventListener("load", place);
+    var pr = document.querySelector(".prog"), busy = false;
+    function upd() { var h = document.documentElement.scrollHeight - innerHeight; pr.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(4) : 0); busy = false; }
+    window.addEventListener("scroll", function () { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest("a, button, .pj, .q, .card, .about, .lang")) return;
+      for (var i = 0; i < 12; i++) {
+        var a = Math.random() * 6.283, r = 30 + Math.random() * 60, sp = document.createElement("i");
+        sp.className = "spk"; sp.style.setProperty("--x0", e.clientX + "px"); sp.style.setProperty("--y0", e.clientY + "px");
+        sp.style.setProperty("--x1", (e.clientX + Math.cos(a) * r) + "px"); sp.style.setProperty("--y1", (e.clientY + Math.sin(a) * r) + "px");
+        sp.style.animationDuration = (.6 + Math.random() * .6).toFixed(2) + "s";
+        document.body.appendChild(sp); (function (n) { setTimeout(function () { n.remove(); }, 1300); })(sp);
+      }
+    });
   })();
   // Ulashish
   document.getElementById("share").addEventListener("click", function () {
