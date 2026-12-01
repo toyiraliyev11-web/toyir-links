@@ -149,11 +149,6 @@
   .mtrack b { color: var(--violet); font-size: 13px; }
   @keyframes marq { to { transform: translateX(-50%); } }
 
-  /* "Pastga aylantiring" belgisi */
-  .scrollhint { width: 22px; height: 34px; margin: 22px auto 0; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); position: relative;
-    animation: rise .9s .9s cubic-bezier(.2, .75, .25, 1) backwards; }
-  .scrollhint i { position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--violet); animation: wheel 1.8s ease-in-out infinite; }
-  @keyframes wheel { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
   .sideqr { display: none; }
 
   /* Portfolio karuseli */
@@ -309,7 +304,7 @@
     .wrap { max-width: 1100px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; padding-bottom: 80px; }
     .side { position: sticky; top: 0; align-self: start; padding-bottom: 30px; }
     .content { padding-top: 70px; }
-    .scrollhint, .planet { display: none; }
+    .planet { display: none; }
     .sideqr { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 12px; border-radius: 20px; background: var(--card);
       box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .sideqr img { width: 92px; height: 92px; border-radius: 12px; background: #fff; padding: 6px; }
@@ -406,7 +401,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .rv:not(.in) { opacity: 1; }
-    .bgfx i, .rip, .spk, .prog, .ob i, .aurora, .scrollhint i { display: none; }
+    .bgfx i, .rip, .spk, .prog, .ob i, .aurora { display: none; }
     h1 { background-position: 50% 0; }
     html.js h2:not(.in)::after { transform: none; }
   }
@@ -435,7 +430,6 @@
     <h1>Toyir Aliyev</h1>
     <p class="tagline" data-ru="Предприниматель, который превращает идеи в работающий бизнес">G‘oyani ishlaydigan biznesga aylantiradigan tadbirkor</p>
     <p class="brands" data-ru="Основатель WABSA и OSTIC">WABSA va OSTIC asoschisi</p>
-    <div class="scrollhint" aria-hidden="true"><i></i></div>
   </header>
 
   <nav class="quick" aria-label="Ijtimoiy tarmoqlar">
