@@ -194,6 +194,44 @@
   .btnp::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-18deg);
     background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .35), rgba(255, 255, 255, 0)); animation: shine 4.5s ease-in-out 1s infinite; }
 
+  /* Buyurtma formasi */
+  .order { position: relative; border-radius: 22px; padding: 16px; background: linear-gradient(180deg, var(--card2), var(--card));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 14px; }
+  .fl span { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .fl input, .fl textarea { width: 100%; border: 0; outline: 0; border-radius: 14px; padding: 13px 14px; font: inherit; font-size: 15px; font-weight: 600; color: var(--text);
+    background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .25s, background .25s; resize: vertical; }
+  .fl input::placeholder, .fl textarea::placeholder { color: #6E7688; font-weight: 500; }
+  .fl input:focus, .fl textarea:focus { background: rgba(119, 74, 152, .10); box-shadow: inset 0 0 0 1.5px var(--violet), 0 0 0 4px rgba(119, 74, 152, .18); }
+  .svc { border: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .svc legend { width: 100%; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, box-shadow .2s, transform .2s; user-select: none; }
+  .chip input:checked + span { background: var(--orange); color: #fff; box-shadow: 0 8px 18px -10px rgba(119, 74, 152, .9); animation: chipPop .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .chip input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+  @keyframes chipPop { 50% { transform: scale(1.1); } }
+  .err { color: #FF8A8A; font-size: 13px; font-weight: 700; }
+  .order.shake { animation: shake .4s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .send { width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 15.5px; font-weight: 800; }
+  .send.ok { background: #2E9E6B; }
+  .hint { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.5; text-align: center; }
+  /* Telegram kanal */
+  .chan { position: relative; overflow: hidden; display: flex; align-items: center; gap: 13px; padding: 14px; border-radius: 20px;
+    background: linear-gradient(120deg, rgba(42, 171, 238, .16), rgba(18, 20, 28, .8) 60%); box-shadow: inset 0 0 0 1px rgba(42, 171, 238, .25);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .25s; }
+  .ci { position: relative; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; flex: none; background: #2AABEE; color: #fff; }
+  .ci svg { width: 24px; height: 24px; }
+  .live { position: absolute; right: -2px; top: -2px; width: 11px; height: 11px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 2px #0A0B10;
+    animation: livep 2s ease-out infinite; }
+  @keyframes livep { 0% { box-shadow: 0 0 0 2px #0A0B10, 0 0 0 2px rgba(61, 220, 132, .6); } 100% { box-shadow: 0 0 0 2px #0A0B10, 0 0 0 10px rgba(61, 220, 132, 0); } }
+  .ct { min-width: 0; flex: 1; }
+  .ct b { display: block; font-size: 15px; font-weight: 800; }
+  .ct small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .cb { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; display: inline-flex; align-items: center; background: #2AABEE; color: #fff;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+
   /* Tezkor aloqa */
   .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
   .q { position: relative; overflow: hidden; display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 18px;
@@ -266,7 +304,7 @@
   .bar .c { background: var(--orange); color: #fff; }
   .bar .t { background: #2AABEE; color: #fff; }
   @media (min-width: 480px) { .bar { left: 50%; right: auto; width: 480px; transform: translate(-50%, 110%); border-radius: 18px 18px 0 0; } .bar.on { transform: translate(-50%, 0); } }
-  @media (max-width: 350px) { .st b { font-size: 32px; } .tagline { font-size: 19px; } .tel b { font-size: 15px; } .q { padding: 11px; gap: 9px; } .q .qi { width: 36px; height: 36px; } }
+  @media (max-width: 350px) { .chan { gap: 10px; padding: 12px; } .ci { width: 42px; height: 42px; } .cb { padding: 0 10px; } .st b { font-size: 32px; } .tagline { font-size: 19px; } .tel b { font-size: 15px; } .q { padding: 11px; gap: 9px; } .q .qi { width: 36px; height: 36px; } }
   @media (min-width: 980px) {
     .wrap { max-width: 1100px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; padding-bottom: 80px; }
     .side { position: sticky; top: 0; align-self: start; padding-bottom: 30px; }
@@ -462,6 +500,25 @@
     </div>
   </section>
 
+  <h2 data-ru="Оставить заявку">Buyurtma berish</h2>
+  <form class="order" id="order" novalidate>
+    <label class="fl"><span data-ru="Ваше имя">Ismingiz</span>
+      <input name="name" autocomplete="name" maxlength="60" required placeholder="Masalan, Aziz" data-ph-ru="Например, Азиз"></label>
+    <fieldset class="svc"><legend data-ru="Что нужно? (можно несколько)">Nima kerak? (bir nechtasini tanlash mumkin)</legend><label class="chip"><input type="checkbox" name="svc" value="Havola sahifasi" data-ru-v="Страница ссылок"><span data-ru="Страница ссылок">Havola sahifasi</span></label><label class="chip"><input type="checkbox" name="svc" value="Sayt" data-ru-v="Сайт"><span data-ru="Сайт">Sayt</span></label><label class="chip"><input type="checkbox" name="svc" value="QR kod" data-ru-v="QR-код"><span data-ru="QR-код">QR kod</span></label><label class="chip"><input type="checkbox" name="svc" value="Katalog" data-ru-v="Каталог"><span data-ru="Каталог">Katalog</span></label><label class="chip"><input type="checkbox" name="svc" value="Buklet" data-ru-v="Буклет"><span data-ru="Буклет">Buklet</span></label><label class="chip"><input type="checkbox" name="svc" value="Stiker" data-ru-v="Стикер"><span data-ru="Стикер">Stiker</span></label><label class="chip"><input type="checkbox" name="svc" value="Vizitka" data-ru-v="Визитка"><span data-ru="Визитка">Vizitka</span></label><label class="chip"><input type="checkbox" name="svc" value="SMM strategiya" data-ru-v="SMM-стратегия"><span data-ru="SMM-стратегия">SMM strategiya</span></label><label class="chip"><input type="checkbox" name="svc" value="Boshqa" data-ru-v="Другое"><span data-ru="Другое">Boshqa</span></label></fieldset>
+    <label class="fl"><span data-ru="Коротко о проекте">Loyiha haqida qisqacha</span>
+      <textarea name="msg" rows="3" maxlength="600" placeholder="Masalan: do‘konim uchun havola sahifasi va vizitka kerak" data-ph-ru="Например: нужна страница ссылок и визитка для магазина"></textarea></label>
+    <p class="err" id="orderErr" role="alert" hidden data-ru="Напишите имя и выберите хотя бы одну услугу или опишите проект.">Ismingizni yozing va kamida bitta xizmatni tanlang yoki loyihani yozing.</p>
+    <button type="submit" class="btnp send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3.1c.9-.3 1.6.2 1.3 1.5Z"/></svg><span id="sendTx" data-ru="Отправить в Telegram">Telegram’da yuborish</span></button>
+    <p class="hint" data-ru="Откроется чат с @wabsaa с готовым сообщением — останется нажать «Отправить». Текст также копируется в буфер.">@wabsaa bilan suhbat tayyor xabar bilan ochiladi — faqat «Yuborish»ni bosasiz. Matn nusxalanadi ham.</p>
+  </form>
+
+  <h2 data-ru="Новости">Yangiliklar</h2>
+  <a class="chan" href="https://t.me/wabsauz" target="_blank" rel="noopener">
+    <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3.1c.9-.3 1.6.2 1.3 1.5Z"/></svg><i class="live"></i></span>
+    <span class="ct"><b data-ru="Telegram-канал WABSA">WABSA Telegram kanali</b><small data-ru="@wabsauz · новости и объявления">@wabsauz · yangiliklar va e’lonlar</small></span>
+    <span class="cb" data-ru="Подписаться">Obuna bo‘lish</span>
+  </a>
+
   <h2 data-ru="Связаться">Bog‘lanish</h2>
   <section class="card">
       <a class="tel" href="tel:+998998732376"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></span><b>+998 99 873 23 76</b><small data-ru="Позвонить">Qo‘ng‘iroq</small></a>
@@ -487,9 +544,12 @@
   (function () {
     var els = document.querySelectorAll("[data-ru]"), btns = document.querySelectorAll(".lang button");
     for (var i = 0; i < els.length; i++) els[i].setAttribute("data-uz", els[i].textContent);
+    var phs = document.querySelectorAll("[data-ph-ru]");
+    for (var pi = 0; pi < phs.length; pi++) phs[pi].setAttribute("data-ph-uz", phs[pi].getAttribute("placeholder"));
     var meta = { uz: "Toyir Aliyev — asoschi", ru: "Тоир Алиев — основатель" };
     window.setLang = function (l) {
       for (var i = 0; i < els.length; i++) els[i].textContent = els[i].getAttribute("data-" + l);
+      for (var pj = 0; pj < phs.length; pj++) phs[pj].setAttribute("placeholder", phs[pj].getAttribute("data-ph-" + l));
       for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-l") === l ? "true" : "false");
       document.documentElement.lang = l; document.title = meta[l]; window.lang = l;
       document.querySelector(".lang").classList.toggle("ru", l === "ru");
@@ -508,7 +568,7 @@
   })();
   // Bloklar ekranga kirganda birin-ketin ko'tariladi
   (function () {
-    var els = document.querySelectorAll(".q, h2, .about, .tr, .pj, .card, .marq, .wk, .cta, .row2 > *, footer"), first = true;
+    var els = document.querySelectorAll(".q, h2, .about, .tr, .pj, .card, .marq, .wk, .cta, .order, .chan, .row2 > *, footer"), first = true;
     for (var j = 0; j < els.length; j++) els[j].classList.add("rv");
     if (!("IntersectionObserver" in window)) { for (var n = 0; n < els.length; n++) els[n].classList.add("in"); return; }
     var io = new IntersectionObserver(function (es) {
@@ -654,7 +714,7 @@
     window.addEventListener("scroll", function () { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.addEventListener("pointerdown", function (e) {
-      if (e.target.closest && e.target.closest("a, button, .pj, .q, .card, .about, .lang, .wk, .cta, .rail")) return;
+      if (e.target.closest && e.target.closest("a, button, input, textarea, label, .pj, .q, .card, .about, .lang, .wk, .cta, .rail, .order")) return;
       for (var i = 0; i < 12; i++) {
         var a = Math.random() * 6.283, r = 30 + Math.random() * 60, sp = document.createElement("i");
         sp.className = "spk"; sp.style.setProperty("--x0", e.clientX + "px"); sp.style.setProperty("--y0", e.clientY + "px");
@@ -682,6 +742,28 @@
         img.style.setProperty("--ix", ((e.clientX - r.left) / r.width - .5) * -10 + "px"); img.style.setProperty("--iy", ((e.clientY - r.top) / r.height - .5) * -8 + "px");
       });
       c.addEventListener("pointerleave", function () { img.style.removeProperty("--ix"); img.style.removeProperty("--iy"); });
+    });
+  })();
+  // Buyurtma formasi: tayyor xabar bilan Telegram ochiladi (server yo'q, ma'lumot hech qayerda saqlanmaydi)
+  (function () {
+    var f = document.getElementById("order"), err = document.getElementById("orderErr"), tx = document.getElementById("sendTx");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ru = window.lang === "ru", name = f.name.value.trim(), msg = f.msg.value.trim();
+      var svc = [].slice.call(f.querySelectorAll('input[name="svc"]:checked')).map(function (c) { return ru ? c.getAttribute("data-ru-v") : c.value; });
+      if (!name || (!svc.length && !msg)) {
+        err.hidden = false; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); (name ? f.msg : f.name).focus(); return;
+      }
+      err.hidden = true;
+      var lines = ru ? ["Здравствуйте, Тоир! Меня зовут " + name + "."] : ["Assalomu alaykum, Toyir aka! Men " + name + "."];
+      if (svc.length) lines.push((ru ? "Нужно: " : "Kerak: ") + svc.join(", ") + ".");
+      if (msg) lines.push(msg);
+      lines.push(ru ? "(с сайта toyir.uz)" : "(toyir.uz sahifasidan)");
+      var text = lines.join("\n");
+      try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {}); } catch (x) {}
+      window.open("https://t.me/wabsaa?text=" + encodeURIComponent(text), "_blank", "noopener");
+      var btn = f.querySelector(".send"); btn.classList.add("ok"); tx.textContent = ru ? "Telegram открыт ✓" : "Telegram ochildi ✓";
+      setTimeout(function () { btn.classList.remove("ok"); tx.textContent = tx.getAttribute("data-" + (window.lang || "uz")); }, 3500);
     });
   })();
   // Ulashish
