@@ -126,23 +126,6 @@
   @keyframes orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
   @keyframes obIn { from { opacity: 0; transform: rotate(0deg) scale(.6); } }
 
-  /* Osmonda suzadigan kit (WABSA logotipidagi kit shakli; 02.12.2026 so'rov) */
-  .swim { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .whale { position: absolute; left: 0; top: 17vh; width: 230px; animation: swimX 64s linear infinite; will-change: transform; }
-  .whale img { display: block; width: 100%; height: auto; opacity: .26; filter: drop-shadow(0 0 16px rgba(150, 170, 255, .6));
-    animation: bob 7s ease-in-out infinite; transform-origin: 60% 50%; }
-  .trail { position: absolute; left: -6%; top: 6%; width: 40%; height: 40%; }
-  .trail i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #DCE3FF; box-shadow: 0 0 6px 1px rgba(185, 148, 221, .9);
-    opacity: 0; animation: tw 3.2s ease-in-out infinite; }
-  .trail i:nth-child(1) { left: 30%; top: 10%; } .trail i:nth-child(2) { left: 5%; top: 40%; animation-delay: .6s; }
-  .trail i:nth-child(3) { left: 45%; top: 70%; animation-delay: 1.3s; } .trail i:nth-child(4) { left: -15%; top: 15%; animation-delay: 2s; }
-  .trail i:nth-child(5) { left: -30%; top: 60%; animation-delay: 2.6s; width: 2px; height: 2px; }
-  @keyframes swimX { 0% { transform: translate(-260px, 0); } 50% { transform: translate(calc(50vw - 115px), -9vh); } 100% { transform: translate(calc(100vw + 40px), 0); } }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
-  @keyframes tw { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; transform: scale(1); } }
-  @media (min-width: 980px) { .whale { width: 340px; top: 62vh; animation-duration: 80s; } .whale img { opacity: .32; }
-    @keyframes swimX { 0% { transform: translate(-380px, 0); } 50% { transform: translate(calc(50vw - 170px), -12vh); } 100% { transform: translate(calc(100vw + 40px), 0); } } }
-
   /* Shimol yog'dusi */
   .aurora { position: absolute; z-index: 0; left: -20%; top: -60px; width: 140%; height: 300px; pointer-events: none; filter: blur(40px); opacity: .85;
     -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent); }
@@ -374,10 +357,12 @@
   @keyframes spk { from { transform: translate(var(--x0), var(--y0)) scale(1); opacity: 1; } to { transform: translate(var(--x1), var(--y1)) scale(.2); opacity: 0; } }
 
   /* Ism harfma-harf paydo bo'ladi */
-  h1 .ch { display: inline-block; animation: chIn .9s cubic-bezier(.2, .75, .25, 1) calc(.2s + var(--i) * 45ms) backwards; }
-  h1.split { animation: none; }
-  @keyframes chIn { from { opacity: 0; transform: translateY(22px) rotate(6deg); filter: blur(6px); } }
-  h1 { text-shadow: 0 0 28px rgba(160, 180, 255, .25); }
+  /* Safari (iPhone/Mac): gradient matn + filtr/animatsiya bo'lganda harflar yo'qoladi (02.12.2026 iPhone'da ism ko'rinmadi) —
+     Safari'da oddiy to'liq rangli matn, nur drop-shadow bilan qoladi */
+  @supports (hanging-punctuation: first) and (-webkit-appearance: none) {
+    h1 { background: none; color: #F3F4F6; -webkit-text-fill-color: #F3F4F6; }
+    .st b { background: none; color: #B994DD; -webkit-text-fill-color: #B994DD; }
+  }
   /* Loyiha logotiplari sekin suzadi */
   .pt { animation: tfloat 5.5s ease-in-out infinite alternate; }
   .pj:nth-child(2n) .pt { animation-delay: -2.7s; }
@@ -412,8 +397,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .rv:not(.in) { opacity: 1; }
-    .bgfx i, .rip, .spk, .prog, .ob i, .aurora, .trail { display: none; }
-    .whale { transform: translate(calc(50vw - 50%), 0); }
+    .bgfx i, .rip, .spk, .prog, .ob i, .aurora { display: none; }
     h1 { background-position: 50% 0; }
     html.js h2:not(.in)::after { transform: none; }
   }
@@ -425,7 +409,6 @@
 <div class="deco" aria-hidden="true"><div class="aurora"><i></i><i></i></div></div>
 <canvas class="sky" aria-hidden="true"></canvas>
 <div class="deco" aria-hidden="true"><div class="planet"></div></div>
-<div class="swim" aria-hidden="true"><div class="whale"><span class="trail"><i></i><i></i><i></i><i></i><i></i></span><img src="assets/whale.png" alt="" width="560" height="314"></div></div>
 <div class="prog" aria-hidden="true"></div>
 <main class="wrap">
   <div class="lang" role="group" aria-label="Til / Язык">
