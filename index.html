@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04050A">
+<meta name="theme-color" content="#000000">
 <title>Toyir Aliyev — asoschi</title>
 <meta name="description" content="Toyir Aliyev — g‘oyani ishlaydigan biznesga aylantiradigan tadbirkor, WABSA asoschisi. OSTIC, JMAR, GIFTS House va Domfix uchun loyihalar muallifi.">
 <meta property="og:title" content="Toyir Aliyev — asoschi">
@@ -25,7 +25,7 @@
     unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 
-  :root { --bg: #04050A; --card: rgba(18, 20, 28, .72); --card2: rgba(26, 29, 40, .74); --line: rgba(255, 255, 255, .08); --text: #F3F4F6; --muted: #9AA3B2;
+  :root { --bg: #000000; --card: rgba(18, 20, 28, .72); --card2: rgba(26, 29, 40, .74); --line: rgba(255, 255, 255, .08); --text: #F3F4F6; --muted: #9AA3B2;
     --orange: #774A98; --violet: #B994DD; --blue: #1A6FD6; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; }
@@ -36,7 +36,8 @@
   button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
   .wrap { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px calc(104px + env(safe-area-inset-bottom)); }
 
-  /* Fon: yulduzli tungi osmon (canvas) + tumanlik va Somon yo'li */
+  /* Fon: qop-qora + yulduzlar (canvas). 02.12.2026 foydalanuvchi: "orqa fon qop qora" — tumanlik, Somon yo'li, shimol yog'dusi va
+     sayyora ufqi sahifadan olindi (pastdagi .bgfx/.aurora/.planet uslublari endi ishlatilmaydi) */
   .sky { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
   .bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
     background: radial-gradient(120% 80% at 50% -10%, #0B1430 0%, #060918 45%, #04050A 75%); }
@@ -396,10 +397,7 @@
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-<div class="deco" aria-hidden="true"><div class="aurora"><i></i><i></i></div></div>
 <canvas class="sky" aria-hidden="true"></canvas>
-<div class="deco" aria-hidden="true"><div class="planet"></div></div>
 <div class="prog" aria-hidden="true"></div>
 <main class="wrap">
   <div class="lang" role="group" aria-label="Til / Язык">
@@ -685,7 +683,7 @@
   (function () {
     // Sayyora ufqi tezkor tugmalar va "Men haqimda" orasiga joylashadi
     var pl = document.querySelector(".planet"), q = document.querySelector(".quick");
-    function place() { var r = q.getBoundingClientRect(); pl.style.top = (r.bottom + scrollY + 22) + "px"; }
+    function place() { if (!pl || !q) return; var r = q.getBoundingClientRect(); pl.style.top = (r.bottom + scrollY + 22) + "px"; }
     place(); window.addEventListener("resize", place); window.addEventListener("load", place);
     var pr = document.querySelector(".prog"), busy = false;
     function upd() { var h = document.documentElement.scrollHeight - innerHeight; pr.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(4) : 0); busy = false; }
